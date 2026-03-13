@@ -1,0 +1,47 @@
+{
+    "name": "rse-sa/scope-guard",
+    "description": "A universal Laravel package for managing granular, multi-dimensional scoped permissions",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "illuminate/database": ">=10.0",
+        "illuminate/support": ">=10.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^3.0"
+    },
+    "suggest": {
+        "spatie/laravel-permission": "^6.0 for Spatie Laravel Permission integration"
+    },
+    "autoload": {
+        "psr-4": {
+            "RSE\\ScopeGuard\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "RSE\\ScopeGuard\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "RSE\\ScopeGuard\\Providers\\ScopeGuardServiceProvider"
+            ],
+            "aliases": {
+                "ScopeGuard": "RSE\\ScopeGuard\\Facades\\ScopeGuard"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "optimize-autoloader": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}
