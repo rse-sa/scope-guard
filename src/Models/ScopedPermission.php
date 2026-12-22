@@ -148,7 +148,7 @@ class ScopedPermission extends Model
     {
         return PermissionKey::make(
             scope: $this->scope,
-            dimensions: $this->dimensions,
+            dimensions: $this->dimensions ?? [],
             action: $this->action,
             isWildcard: $this->is_wildcard,
         );

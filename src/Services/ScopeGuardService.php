@@ -470,7 +470,7 @@ class ScopeGuardService
             'id' => $perm->id,
             'scope' => $perm->scope,
             'action' => $perm->action,
-            'dimensions' => $perm->dimensions,
+            'dimensions' => $perm->dimensions ?? [],
             'type' => $perm->type,
             'priority' => $perm->priority,
             'include_children' => $perm->include_children ?? true,

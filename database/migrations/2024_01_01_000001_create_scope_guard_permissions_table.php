@@ -22,7 +22,7 @@ return new class extends Migration
 
             $table->integer('priority')->default(0);
 
-            $table->json('dimensions')->default('{}');
+            $table->json('dimensions')->nullable();
 
             $table->boolean('is_wildcard')->default(false);
 

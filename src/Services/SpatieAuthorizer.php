@@ -44,12 +44,17 @@ class SpatieAuthorizer implements AuthorizerInterface
         if (method_exists(app('auth'), 'guard')) {
             $guard = app('auth')->guard($this->defaultGuard);
             if (method_exists($guard, 'check') && $guard->check()) {
-                return $guard->user()->can($permission);
+                if ($guard->user()->can($permission)) {
+                    return true;
+                }
+
+                // User is authenticated but lacks global permission — return null
+                // to allow scoped permission checks to proceed
+                return null;
             }
         }
 
         // Return null when unauthenticated - allows scoped permissions to be checked
-        // Returning false here would deny all access for unauthenticated users
         return null;
     }
 
